@@ -1,0 +1,107 @@
+{
+  "name": "exrcheck",
+  "productName": "EXRcheck",
+  "version": "1.0.0",
+  "description": "Fast quality check for OpenEXR images and sequences: NaN/Inf, black, held and broken frames, colour space, layers, and signs of 8-bit / AI-generated sources. PDF and CSV reports.",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build && cross-env EXRCHECK_DEV=1 electron .",
+    "build": "tsc --noEmit && vite build",
+    "start": "vite build && electron .",
+    "test": "node --import tsx --test tests/*.test.*",
+    "dist": "vite build && electron-builder --mac --arm64",
+    "dist:dir": "vite build && electron-builder --mac --arm64 --dir",
+    "demo": "node --import tsx tools/make-demo.ts demo"
+  },
+  "license": "MIT",
+  "author": "Millwood Pictures Inc.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vfxsoup/EXRcheck.git"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "cross-env": "^10.1.0",
+    "electron": "^45.3.0",
+    "electron-builder": "^26.18.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "zustand": "^5.1.0"
+  },
+  "build": {
+    "appId": "com.millwoodpictures.exrcheck",
+    "productName": "EXRcheck",
+    "copyright": "\u00a9 2026 Millwood Pictures Inc.",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json",
+      "!**/*.map"
+    ],
+    "asar": true,
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.graphics-design",
+      "icon": "build/icon.icns",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "darkModeSupport": true,
+      "extendInfo": {
+        "NSHighResolutionCapable": true
+      }
+    },
+    "dmg": {
+      "title": "EXRcheck",
+      "icon": "build/icon.icns",
+      "contents": [
+        {
+          "x": 150,
+          "y": 190
+        },
+        {
+          "x": 390,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    },
+    "fileAssociations": [
+      {
+        "ext": "exr",
+        "name": "OpenEXR image",
+        "role": "Viewer"
+      }
+    ]
+  }
+}

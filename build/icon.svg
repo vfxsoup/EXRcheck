@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16202c"/>
+      <stop offset="1" stop-color="#06080c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#3ccfff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#3ccfff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- an HDR frame: deep blue sky to a hot sun, the colours of a scene-linear image -->
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2a5a"/>
+      <stop offset="0.45" stop-color="#1673c9"/>
+      <stop offset="0.72" stop-color="#ff8a3d"/>
+      <stop offset="1" stop-color="#ffe7a3"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffbe8"/>
+      <stop offset="0.35" stop-color="#ffd36b"/>
+      <stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7de3ff"/>
+      <stop offset="1" stop-color="#1aa7e6"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="186"/></clipPath>
+    <clipPath id="front"><rect x="250" y="300" width="470" height="330" rx="26"/></clipPath>
+  </defs>
+
+  <!-- macOS tile -->
+  <g clip-path="url(#tile)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#bg)"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#glow)"/>
+    <!-- faint pixel grid -->
+    <g stroke="#ffffff" stroke-opacity="0.035" stroke-width="2">
+      <path d="M100 236H924M100 372H924M100 508H924M100 644H924M100 780H924M236 100V924M372 100V924M508 100V924M644 100V924M780 100V924"/>
+    </g>
+  </g>
+  <rect x="101" y="101" width="822" height="822" rx="185" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>
+
+  <!-- a sequence: frames stacked behind -->
+  <g filter="url(#shadow)">
+    <rect x="330" y="220" width="470" height="330" rx="26" fill="#1b2633" stroke="#3a4a5c" stroke-width="4"/>
+    <rect x="290" y="260" width="470" height="330" rx="26" fill="#22303f" stroke="#4a5d72" stroke-width="4"/>
+    <!-- front frame -->
+    <g clip-path="url(#front)">
+      <rect x="250" y="300" width="470" height="330" fill="url(#frame)"/>
+      <circle cx="610" cy="400" r="120" fill="url(#sun)"/>
+      <!-- horizon -->
+      <path d="M250 540 C 360 500, 430 520, 520 498 S 660 470, 720 492 V630 H250Z" fill="#071526" opacity="0.92"/>
+      <!-- the 8-bit tiles the checker marks -->
+      <g fill="#ff4d6d" fill-opacity="0.42" stroke="#ff4d6d" stroke-opacity="0.9" stroke-width="3">
+        <rect x="290" y="330" width="58" height="58"/>
+        <rect x="348" y="330" width="58" height="58"/>
+        <rect x="290" y="388" width="58" height="58"/>
+      </g>
+    </g>
+    <rect x="250" y="300" width="470" height="330" rx="26" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="5"/>
+  </g>
+
+  <!-- frame strip: frames checked, one bad -->
+  <g>
+    <rect x="250" y="676" width="470" height="44" rx="12" fill="#0c1118" stroke="#2c3846" stroke-width="3"/>
+    <g fill="#3fd68b">
+      <rect x="262" y="686" width="40" height="24" rx="5"/><rect x="310" y="686" width="40" height="24" rx="5"/>
+      <rect x="358" y="686" width="40" height="24" rx="5"/><rect x="454" y="686" width="40" height="24" rx="5"/>
+      <rect x="502" y="686" width="40" height="24" rx="5"/><rect x="550" y="686" width="40" height="24" rx="5"/>
+      <rect x="598" y="686" width="40" height="24" rx="5"/><rect x="646" y="686" width="62" height="24" rx="5"/>
+    </g>
+    <rect x="406" y="686" width="40" height="24" rx="5" fill="#ff4d6d"/>
+  </g>
+
+  <!-- check badge -->
+  <g filter="url(#shadow)">
+    <circle cx="742" cy="676" r="122" fill="url(#badge)"/>
+    <circle cx="742" cy="676" r="122" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="6"/>
+    <path d="M684 680 L726 722 L806 632" fill="none" stroke="#04131c" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
